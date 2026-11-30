@@ -20,7 +20,7 @@ The method follows CktFormalizer / CktLean
 | Typed hardware representation (widths, state, clock domains are types) | Every register is a `BitVec` of an explicit width (`Byte = BitVec 8`, `Word = BitVec 16`); the FSM state is an inductive type; `MState` mirrors the RTL register-for-register |
 | Elaboration rejects ill-typed circuits | `lake build` type-checks the model *and* every theorem before anything is run |
 | Source-level proofs checked by Lean | `decide`/`simp` kernel proofs for refinement and program tests; `bv_decide` (Lean's official bit-blaster) for the exhaustive 2¹⁶-case arithmetic lemmas |
-| `#synthesizeVerilog` extraction | `lake exe open6502-extract` derives `build/open6502_decode.sv` and `build/decode.json` from the same Lean table the proofs use |
+| `#synthesizeVerilog` extraction | `lake exe open6502-extract` derives `export/open6502_decode.sv`, `export/open6502_alu.sv` and `export/decode.json` from the same Lean definitions the proofs use |
 | Implementation ≡ specification equivalence | `Open6502/Refinement.lean`: for each verified instruction, `mrun n m = step (toMachine m)` for *all* states and memory images |
 | Tool feedback loop | `lake build`, `lake exe open6502-run`, and `scripts/check_rtl_sync.py` in CI |
 
@@ -38,6 +38,8 @@ The method follows CktFormalizer / CktLean
 | `Open6502/Refinement.lean` | per-instruction `mrun n = step` theorems |
 | `Open6502/Tests.lean` | executable programs with expected results (kernel runs them via `decide`) |
 | `Extract.lean`, `Run.lean` | SystemVerilog/JSON extraction and a flat-image runner |
+| `export/` | generated SystemVerilog + JSON (committed; CI checks it is current) |
+| `tb/open6502_alu_tb.sv`, `scripts/check_alu_equiv.py` | exhaustive equivalence check of the generated ALU |
 | `scripts/check_rtl_sync.py` | parses the real `open6502_cpu.sv` and checks its dispatch against the emitted table |
 
 ## What is proved
@@ -107,6 +109,33 @@ decimal ADC/SBC, JSR/RTS stack balance, BRK/RTI, RMW, zero-page wrap, indirect
 JMP wrap, a branch loop, an illegal opcode) and states their expected results
 as theorems; the kernel executes the model while checking them.
 
+## SystemVerilog export
+
+`lake exe open6502-extract export` writes three artifacts into `export/`:
+
+| File | Source of truth | Verification |
+| --- | --- | --- |
+| `open6502_decode.sv` | `Open6502/Opcodes.lean` (151-opcode table) | `dispatch_check` proof + `scripts/check_rtl_sync.py` against the real SV |
+| `open6502_decode.sv` / `decode.json` | same table | 151 entries; JSON is consumed by the RTL sync check |
+| `open6502_alu.sv` | `Open6502/ALU.lean` (ADC/SBC/BCD, CMP, shifts, INC/DEC, BIT) | exhaustive: 1,117,184 vectors, 0 mismatches |
+
+The ALU export is checked by `make check-alu` (needs `iverilog`): the Lean
+reference semantics `aluRef` emits every test vector (`op a m p y p_out`),
+Icarus Verilog simulates `open6502_alu.sv`, and every vector is compared.
+Coverage: ADC/SBC over all 2¹⁶ operand pairs under four carry/decimal
+patterns, AND/ORA/EOR over all pairs under two flag patterns, CMP over all
+pairs, shifts and INC/DEC over all 256 operands and both carry values, BIT
+over all pairs under two flag patterns.  The check is part of CI, together
+with a `git diff` guard that fails when `export/` is stale.
+
+What is **not** exported yet: the cycle-level FSM (`Open6502/Micro.lean`).
+`mstep` is a function over an inductive state, not a hardware description; a
+faithful export needs a small HDL DSL (signals, expressions, always/case) with
+an interpreter that is proved equal to `mstep`.  That is the next step in the
+[integration roadmap](../docs/open6502-chip/formal-integration.md); until then
+the FSM stays hand-written SV and the Lean model participates as an oracle and
+co-simulation reference.
+
 ## Build and run
 
 ```bash
@@ -172,9 +201,9 @@ RTL with exported SystemVerilog) is recorded in
    cycle counts to the datasheet.
 3. A larger verified program suite (16-bit multiply, memcpy) with loop
    invariants, reusing the abstract `step`.
-4. Optional: emit the ALU itself as SystemVerilog from Lean and prove the
-   emitted RTL equivalent to the model, closing the loop exactly as CktLean
-   does for its benchmarks.
+4. Extend the SystemVerilog export from the combinational core (done: decoder
+   and ALU) to the cycle-level FSM, which needs a small HDL DSL with an
+   interpreter proved equal to `mstep`.
 
 ## 中文摘要
 

@@ -22,7 +22,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RTL_DEFAULT = os.path.join(ROOT, "rtl", "cpu", "open6502_cpu.sv")
-JSON_DEFAULT = os.path.join(ROOT, "formal", "build", "decode.json")
+JSON_DEFAULT = os.path.join(ROOT, "formal", "export", "decode.json")
 
 # Expected first state, mirroring `Open6502.firstState` in Open6502/FSM.lean.
 MODE_STATE = {

@@ -71,7 +71,12 @@
 1. **规格 oracle（已落地）**
    - `Open6502/Refinement.lean`：19 条指令的 `mrun n m = step m`；
    - `scripts/check_rtl_sync.py`：译码表 ↔ 真实 SV 分派，进 `lean.yml`；
-   - `scripts/cosim.py`：4 个程序的 Lean ↔ RTL 最终状态比对。
+   - `scripts/cosim.py`：4 个程序的 Lean ↔ RTL 最终状态比对；
+   - **叶子模块导出已落地**：`lake exe open6502-extract export` 生成
+     `formal/export/open6502_decode.sv` 与 `open6502_alu.sv`；ALU 用
+     1,117,184 组向量做穷举等价（`make check-alu`），译码表与 RTL 分派
+     逐条比对。整机 FSM 仍未导出，需要先有一个可证明与 `mstep` 相等的
+     小型 HDL DSL。
 2. **三方 difftest（下一步）**
    - 同一 flat image 跑 NEMU / RTL / Lean，逐条比对 `pc a x y p sp`；
    - 复用 `labs/am6502` 的 difftest 协议与 `open6502-run --trace` 的轨迹格式；

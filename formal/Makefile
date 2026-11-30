@@ -7,19 +7,24 @@
 LAKE ?= lake
 PYTHON ?= python3
 
-.PHONY: all build extract check-rtl check-cosim clean
+.PHONY: all build extract check-rtl check-alu check-cosim clean
 
-all: build check-rtl check-cosim
+all: build check-rtl check-alu check-cosim
 
 build:
 	$(LAKE) build
 
 extract: build
-	$(LAKE) exe open6502-extract build
+	$(LAKE) exe open6502-extract export
 
 check-rtl: extract
 	$(PYTHON) scripts/check_rtl_sync.py \
-	  --rtl ../rtl/cpu/open6502_cpu.sv --json build/decode.json
+	  --rtl ../rtl/cpu/open6502_cpu.sv --json export/decode.json
+
+# Exhaustive equivalence between the generated open6502_alu.sv and the Lean ALU
+# semantics (needs iverilog; about one minute).
+check-alu: extract
+	$(PYTHON) scripts/check_alu_equiv.py
 
 # Co-simulate the Lean ISA model against the SystemVerilog RTL (needs iverilog).
 check-cosim: build
