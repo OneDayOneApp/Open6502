@@ -674,7 +674,7 @@
     if (cached && typeof cached.count === "number" && Date.now() - cached.at < HOUR) {
       renderStars(cached.count);
     } else {
-      fetch("https://api.github.com/repos/OneDayOneApp/Open6502", {
+      fetch("https://api.github.com/repos/opensiliconlabs/Open6502", {
         headers: { Accept: "application/vnd.github+json" },
       })
         .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))

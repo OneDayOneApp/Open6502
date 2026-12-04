@@ -56,7 +56,7 @@ LICENSES/             第三方许可证：NEMU (Mulan PSL v2)、SDL2 (zlib)、
 
 ## 许可 / License
 
-- **nesearch 与 GEM6502**：MIT，见包根目录的 `LICENSE`（© 2026 OneDayOneApp）。
+- **nesearch 与 GEM6502**：MIT，见包根目录的 `LICENSE`（© 2026 Open Silicon）。
   允许使用、修改、再分发，保留版权与许可声明即可。
 - **NEMU / 6502EMU**：Mulan PSL v2，见 `LICENSES/NEMU-MulanPSL2.txt`；
   fork 关系与树内第三方组件见 `LICENSES/NEMU-NOTICE.txt`。

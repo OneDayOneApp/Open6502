@@ -72,7 +72,7 @@ import sys
 path = sys.argv[1]
 html = open(path, encoding="utf-8").read()
 anchor = '<script src="share.js"></script>'
-flag = '<script>window.NESEARCH_SHARE_BASE = "https://onedayoneapp.github.io/Open6502/nesearch/";</script>\n'
+flag = '<script>window.NESEARCH_SHARE_BASE = "https://opensiliconlabs.github.io/Open6502/nesearch/";</script>\n'
 if anchor in html and "NESEARCH_SHARE_BASE" not in html:
     html = html.replace(anchor, flag + anchor, 1)
     open(path, "w", encoding="utf-8").write(html)
@@ -88,21 +88,21 @@ anchor = '<script src="mockup.js"></script>'
 if anchor not in html:
     raise SystemExit("build-static-site: cannot find the mockup.js script tag")
 bootstrap = """<script>window.NESEARCH_STATIC = true;</script>
-<script>window.NESEARCH_SHARE_BASE = "https://onedayoneapp.github.io/Open6502/nesearch/";</script>
+<script>window.NESEARCH_SHARE_BASE = "https://opensiliconlabs.github.io/Open6502/nesearch/";</script>
 <script src="static-api.js"></script>
 <script>NESearchStatic.install({ dataUrl: "data/catalog.json", playUrl: "play.html" });</script>
 <script src="mockup.js"></script>"""
 html = html.replace(anchor, bootstrap, 1)
 social = (
     '<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">\n'
-    '<link rel="canonical" href="https://onedayoneapp.github.io/Open6502/nesearch/">\n'
+    '<link rel="canonical" href="https://opensiliconlabs.github.io/Open6502/nesearch/">\n'
     '<meta name="description" content="Browse an open catalogue of NES homebrew games: search, inspect licenses and play them in the browser.">\n'
     '<meta property="og:type" content="website">\n'
     '<meta property="og:site_name" content="Open6502">\n'
     '<meta property="og:title" content="nesearch — browse and play NES homebrew">\n'
     '<meta property="og:description" content="Search an open catalogue of NES homebrew games, read their licenses and play them right in the browser.">\n'
-    '<meta property="og:url" content="https://onedayoneapp.github.io/Open6502/nesearch/">\n'
-    '<meta property="og:image" content="https://onedayoneapp.github.io/Open6502/assets/img/nesearch/discover.png">\n'
+    '<meta property="og:url" content="https://opensiliconlabs.github.io/Open6502/nesearch/">\n'
+    '<meta property="og:image" content="https://opensiliconlabs.github.io/Open6502/assets/img/nesearch/discover.png">\n'
     '<meta name="twitter:card" content="summary_large_image">\n'
     "</head>"
 )
@@ -116,7 +116,7 @@ if marker in html:
 open(destination, "w", encoding="utf-8").write(html)
 PY
 
-python3 "$NES/scripts/build-share-pages.py" "$OUT/data/catalog.json" "$OUT" "https://onedayoneapp.github.io/Open6502/nesearch/"
+python3 "$NES/scripts/build-share-pages.py" "$OUT/data/catalog.json" "$OUT" "https://opensiliconlabs.github.io/Open6502/nesearch/"
 
 python3 - "$OUT/data/catalog.json" <<'PY'
 import json, sys

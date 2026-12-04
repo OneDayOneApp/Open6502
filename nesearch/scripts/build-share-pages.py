@@ -14,7 +14,7 @@ import json
 import os
 import sys
 
-FALLBACK_IMAGE = "https://onedayoneapp.github.io/Open6502/assets/img/nesearch/discover.png"
+FALLBACK_IMAGE = "https://opensiliconlabs.github.io/Open6502/assets/img/nesearch/discover.png"
 FALLBACK_DESCRIPTION = "nesearch — an open catalogue of NES games you can play in the browser."
 
 
@@ -133,7 +133,7 @@ def page(game, base):
 <div class="wrap">
   <div class="top">
     <a href="../">← nesearch catalog</a>
-    <a href="https://github.com/OneDayOneApp/Open6502" target="_blank" rel="noopener">Open6502 ↗</a>
+    <a href="https://github.com/opensiliconlabs/Open6502" target="_blank" rel="noopener">Open6502 ↗</a>
   </div>
   <div class="card">
     {hero}

@@ -5,8 +5,8 @@ them is listed here with its license text.
 
 | Component | Where | License | Text |
 | --- | --- | --- | --- |
-| nesearch | `nesearch` | MIT, © 2026 OneDayOneApp | `../LICENSE` |
-| GEM6502 | `emulators/gem6502` | MIT, © 2026 OneDayOneApp | `../LICENSE` |
+| nesearch | `nesearch` | MIT, © 2026 Open Silicon | `../LICENSE` |
+| GEM6502 | `emulators/gem6502` | MIT, © 2026 Open Silicon | `../LICENSE` |
 | NEMU / 6502EMU | `emulators/6502EMU` | Mulan PSL v2 (fork of NJU-ProjectN/nemu) | `NEMU-MulanPSL2.txt`, `NEMU-NOTICE.txt` |
 | SDL2 | `lib/libSDL2-2.0.0.dylib` | zlib | `SDL2.txt` |
 | nlohmann/json 3.11.3 | compiled into `nesearch` | MIT, © 2013-2023 Niels Lohmann | `nlohmann-json-MIT.txt` |

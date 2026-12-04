@@ -31,8 +31,8 @@ RTL 与模拟器互相验证：CPU 通过 Klaus，RTL 标题帧与 NEMU 标题�
 
 ## 项目网站
 
-- 项目主页：**[English（默认）](https://onedayoneapp.github.io/Open6502/)** · **[中文](https://onedayoneapp.github.io/Open6502/index.zh.html)**
-- 技术文档：**[English（默认）](https://onedayoneapp.github.io/Open6502/docs.html)** · **[中文](https://onedayoneapp.github.io/Open6502/docs.zh.html)**
+- 项目主页：**[English（默认）](https://opensiliconlabs.github.io/Open6502/)** · **[中文](https://opensiliconlabs.github.io/Open6502/index.zh.html)**
+- 技术文档：**[English（默认）](https://opensiliconlabs.github.io/Open6502/docs.html)** · **[中文](https://opensiliconlabs.github.io/Open6502/docs.zh.html)**
 
 默认页面会根据操作系统/浏览器的主语言自动选择中文，其他情况回退到英文。
 双语静态站点源码在 [`site/`](site/)，由 GitHub Pages 自动发布。
@@ -394,7 +394,7 @@ skills/               可复用的芯片设计手册（xiangshan-chip-flow）
 ## 许可证
 
 - **Open6502 自身代码** —— `rtl/`、`sim/`、`tb/`、`GEM6502/`、`nesearch/`、
-  `site/`、`docs/` 与仓库脚本采用 [MIT 许可证](LICENSE)，© 2026 OneDayOneApp。
+  `site/`、`docs/` 与仓库脚本采用 [MIT 许可证](LICENSE)，© 2026 Open Silicon。
 - **`NEMU/`** 是 [NJU-ProjectN/nemu](https://github.com/NJU-ProjectN/nemu) 的
   fork，继续保持 [Mulan PSL v2](NEMU/LICENSE)；6502 ISA 移植与 NES 前端沿用同一许可证，
   详见 [NEMU/NOTICE](NEMU/NOTICE)。

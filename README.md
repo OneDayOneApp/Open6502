@@ -41,8 +41,8 @@ reference model -> lockstep DiffTest -> CI gates -> performance evaluation -> op
 
 ## Website
 
-- Project site: **[English (default)](https://onedayoneapp.github.io/Open6502/)** · **[中文](https://onedayoneapp.github.io/Open6502/index.zh.html)**
-- Technical documentation: **[English (default)](https://onedayoneapp.github.io/Open6502/docs.html)** · **[中文](https://onedayoneapp.github.io/Open6502/docs.zh.html)**
+- Project site: **[English (default)](https://opensiliconlabs.github.io/Open6502/)** · **[中文](https://opensiliconlabs.github.io/Open6502/index.zh.html)**
+- Technical documentation: **[English (default)](https://opensiliconlabs.github.io/Open6502/docs.html)** · **[中文](https://opensiliconlabs.github.io/Open6502/docs.zh.html)**
 
 The default pages select Chinese automatically when the primary OS/browser
 locale is Chinese, and fall back to English. The bilingual static site lives
@@ -455,7 +455,7 @@ skills/               Reusable chip-design playbooks (xiangshan-chip-flow)
 
 - **Open6502 code** — `rtl/`, `sim/`, `tb/`, `GEM6502/`, `nesearch/`, `site/`,
   `docs/` and the repository scripts are released under the
-  [MIT License](LICENSE), © 2026 OneDayOneApp.
+  [MIT License](LICENSE), © 2026 Open Silicon.
 - **`NEMU/`** is a fork of [NJU-ProjectN/nemu](https://github.com/NJU-ProjectN/nemu)
   and stays under [Mulan PSL v2](NEMU/LICENSE); the 6502 ISA port and the NES
   frontend follow the same license. See [NEMU/NOTICE](NEMU/NOTICE).

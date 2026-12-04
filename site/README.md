@@ -246,7 +246,7 @@ Actions tab (`workflow_dispatch`) after the workflow exists on `main`.
 ## Editing notes
 
 - Keep all asset paths relative (`assets/...`, `docs.html`). The site is served
-  from `https://onedayoneapp.github.io/Open6502/`, not a domain root.
+  from `https://opensiliconlabs.github.io/Open6502/`, not a domain root.
 - Keep the Chinese and English pages in sync. Section IDs, `data-*` hooks,
   image paths and commands must stay identical so the language switch and
   search keep working; only human-readable copy, `lang`, `title`, meta,
